@@ -1,7 +1,7 @@
 // Importamos el repositorio de MongoDB para clientes
 import tiqueteraRepositoryMongo from "../repositories/tiqueteraRepositoryMongo.js";  
 // Importamos la clase de caso de uso para crear clientes
-import CreateTiquetera from "../../application/use-cases/tiquetera/CreateTiquetera.js";  
+import CreateTiquetera from "../../application/use-cases/clientes/CreateTiquetera.js";  
 
 // Creamos una instancia del repositorio
 const clientesRepository = new tiqueteraRepositoryMongo();
