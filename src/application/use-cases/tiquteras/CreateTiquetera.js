@@ -8,7 +8,8 @@ export default class CreateTiquetera {
         nrotiquetera: data.nrotiquetera,
         cliente: data.cliente,
         saldo: data.saldo,
-        totalTransacciones: data.totalTransacciones
+        totalTransacciones: data.totalTransacciones,
+        observaciones: data.observaciones || []
       };
       return await this.tiqueteraRepositoryMongo.create(newTiquetera);
     }

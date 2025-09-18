@@ -1,21 +1,29 @@
 import mongoose from "mongoose";
-import dotenv from "dotenv";
-import app from "./app.js";
+import express from "express";
+import bodyParser from "body-parser";
+import tiqueteraRoutes from "./infraestructura/routes/tiqueteraRoutes.js";
+import { connectToDatabase } from "./config/database.js";
 
-dotenv.config();
+// Configuramos Mongoose para usar las promesas nativas de JavaScript
+mongoose.Promise = global.Promise;
 
+// Conectamos a la base de datos
+connectToDatabase();
+
+// Creamos la aplicación de Express
+const app = express();
 const PORT = process.env.PORT || 3000;
 
-mongoose.connect(process.env.MONGO_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-})
-.then(() => {
-  console.log(" Conectado a MongoDB");
-  app.listen(PORT, () => {
-    console.log(` Servidor corriendo en http://localhost:${PORT}`);
-  });
-})
-.catch((err) => {
-  console.error("Error conectando a MongoDB:", err.message);
+// Middleware para parsear el cuerpo de las solicitudes como JSON
+app.use(bodyParser.json());
+
+// Usamos las rutas definidas para las tiqueteras
+app.use("/api/tiqueteras", tiqueteraRoutes);
+
+// Iniciamos el servidor
+app.listen(PORT, () => {
+    console.log(`Servidor corriendo en http://localhost:${PORT}`);
 });
+
+export default app;
+// Exportamos la aplicación para pruebas o uso en otros módulos

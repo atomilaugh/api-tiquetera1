@@ -1,47 +1,36 @@
 // Importamos Mongoose para manejar MongoDB
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
+const { Schema, model } = mongoose;
 
-// Definimos el esquema de MongoDB para los clientes
-const tiqueteraSchema = new mongoose.Schema({
+// Definimos el esquema para la colección de tiqueteras
+const tiqueteraSchema = new Schema({
     nrotiquetera: { type: String, required: true, unique: true },
     cliente: { type: String, required: true },
     saldo: { type: Number, required: true },
-    totalTransacciones: { type: Number, required: true }
-}, {
-    timestamps: true // Añade campos de createdAt y updatedAt automáticamente
-});
+    totalTransacciones: { type: Number, required: true },
+    observaciones: { type: [String], default: [] }
+}, { timestamps: true });
 
 // Creamos el modelo basado en el esquema
-const TiqueteraModel = mongoose.model("Tiquetera", tiqueteraSchema);
+const TiqueteraModel = model('Tiquetera', tiqueteraSchema);
 
-// Repositorio para manejar las operaciones CRUD en MongoDB
-class TiqueteraRepositoryMongo {
-    // Crear un nuevo cliente
-    async create(data) {
-        const newTiquetera = new TiqueteraModel(data);
+// Repositorio para manejar las operaciones de la base de datos
+export default class TiqueteraRepositoryMongo {
+    async create(tiquetera) {
+        const newTiquetera = new TiqueteraModel(tiquetera);
         return await newTiquetera.save();
     }
 
-    // Obtener todos los clientes
-    async findAll() {
-        return await TiqueteraModel.find();
-    }
-
-    // Obtener un cliente por ID
-    async findById(id) {
+    async getById(id) {
         return await TiqueteraModel.findById(id);
     }
 
-    // Actualizar un cliente por ID
     async update(id, data) {
         return await TiqueteraModel.findByIdAndUpdate(id, data, { new: true });
     }
 
-    // Eliminar un cliente por ID
     async delete(id) {
         return await TiqueteraModel.findByIdAndDelete(id);
     }
-}
-
-// Exportamos el repositorio para usarlo en los controladores y casos de uso
-export default TiqueteraRepositoryMongo;    
+}      
+    

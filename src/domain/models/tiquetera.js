@@ -4,6 +4,7 @@ class tiquetera {
         this.cliente = cliente;
         this.saldo = saldo;
         this.totalTransacciones = totalTransacciones;
+        this.observaciones = observaciones || [];
     }
 }
 

@@ -1,21 +1,26 @@
 // Importamos Mongoose para conectarnos a MongoDB
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
 
-// Función asíncrona para conectar a la base de datos
-const connectDB = async () => {
-  try {
-    // Intentamos conectar a MongoDB usando la URI del .env
-    await mongoose.connect(process.env.MONGO_URI, {
-      useNewUrlParser: true,      // Nuevo parser de URL de MongoDB (recomendado)
-      useUnifiedTopology: true    // Nuevo motor de monitoreo de servidores (recomendado)
-    });
-
-    console.log("Conectado a MongoDB");
-  } catch (error) {
-    console.error("Error de conexión:", error);
-    process.exit(1); // Finaliza la ejecución si falla la conexión
-  }
+// Configuración de la conexión a la base de datos
+const dbConfig = {
+    uri: 'mongodb://localhost:27017/tiqueteradb', // Cambia esto según tu configuración
+    options: {
+        useNewUrlParser: true,
+        useUnifiedTopology: true,
+    },
 };
 
-// Exportamos la función para usarla en app.js
-export default connectDB;
+// Función para conectar a la base de datos
+export const connectToDatabase = async () => {
+    try {
+        await mongoose.connect(dbConfig.uri, dbConfig.options);
+        console.log('Conectado a la base de datos MongoDB');
+    } catch (error) {
+        console.error('Error al conectar a la base de datos:', error);
+        process.exit(1); // Salir del proceso con error
+    }
+};
+
+// Exportamos el objeto de configuración por si es necesario en otros módulos
+export default dbConfig;    
+// --- IGNORE ---
